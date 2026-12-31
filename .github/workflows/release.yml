@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify tag matches plugin.json & CHANGELOG.md and run validator
+        run: |
+          python3 scripts/validate.py
+          python3 - <<'PY'
+          import json, os, re, sys
+          tag = os.environ["GITHUB_REF_NAME"]
+          version = json.loads(open("plugin.json", encoding="utf-8").read())["version"]
+          expected = f"v{version}"
+          if tag != expected:
+              print(f"ERROR: tag {tag!r} does not match plugin.json version {expected!r}", file=sys.stderr)
+              sys.exit(1)
+
+          changelog = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(
+              rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
+              changelog,
+              re.M | re.S,
+          )
+          if not m or not m.group(1).strip():
+              print(f"ERROR: CHANGELOG.md missing release notes for {version}", file=sys.stderr)
+              sys.exit(1)
+          open("RELEASE_NOTES.tmp.md", "w", encoding="utf-8").write(m.group(1).strip() + "\n")
+          print(f"RELEASE_NOTES_READY for {tag}")
+          PY
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file RELEASE_NOTES.tmp.md
+          else
+            gh release create "$TAG" \
+              --title "Parallel Orchestration ${TAG}" \
+              --notes-file RELEASE_NOTES.tmp.md \
+              --latest
+          fi

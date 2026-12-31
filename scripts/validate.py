@@ -55,6 +55,23 @@ def check_plugin_manifest() -> None:
     if not logo_path.is_file():
         fail(f"plugin.json logo file not found: {data['logo']}")
 
+    if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", data["version"]):
+        fail(f"plugin.json version is not valid SemVer: {data['version']!r}")
+
+    changelog_path = ROOT / "CHANGELOG.md"
+    if not changelog_path.is_file():
+        fail("Missing CHANGELOG.md")
+    changelog_text = changelog_path.read_text(encoding="utf-8")
+    top_release = re.search(r"^## \[([^\]]+)\]", changelog_text, re.M)
+    if not top_release:
+        fail("CHANGELOG.md missing '## [<version>]' release heading")
+    if top_release.group(1) != data["version"]:
+        fail(
+            f"Version mismatch: plugin.json has {data['version']!r}, "
+            f"CHANGELOG.md top heading has {top_release.group(1)!r}"
+        )
+    print(f"VERSION_SYNC_OK: v{data['version']}")
+
 
 def check_rules() -> None:
     rule_path = ROOT / "rules" / "AGENTS.md"
