@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Parallel Orchestration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="okGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded badge with ~10% transparent padding -->
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="#0F172A"/>
+  <rect x="13.5" y="13.5" width="101" height="101" rx="22.5" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <!-- Fan-out & fan-in paths -->
+  <g fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M 38 64 C 48 64, 48 38, 58 38"/>
+    <path d="M 38 64 L 58 64"/>
+    <path d="M 38 64 C 48 64, 48 90, 58 90"/>
+    <path d="M 70 38 C 80 38, 80 64, 90 64"/>
+    <path d="M 70 64 L 90 64"/>
+    <path d="M 70 90 C 80 90, 80 64, 90 64"/>
+  </g>
+
+  <!-- Coordinator node (left) -->
+  <circle cx="32" cy="64" r="9.5" fill="url(#bgGrad)" stroke="#E0F2FE" stroke-width="2"/>
+
+  <!-- Parallel worker wave nodes (middle) -->
+  <circle cx="64" cy="38" r="7" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.8"/>
+  <circle cx="64" cy="64" r="7" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.8"/>
+  <circle cx="64" cy="90" r="7" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.8"/>
+
+  <!-- Verified merge node (right) -->
+  <circle cx="96" cy="64" r="9.5" fill="url(#okGrad)" stroke="#D1FAE5" stroke-width="2"/>
+  <path d="M 92 64 L 95 67 L 100.5 61" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

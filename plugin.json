@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "parallel-orchestration",
+  "displayName": "Parallel Orchestration",
+  "version": "1.0.0",
+  "description": "Progressive multi-agent parallel orchestration, native Plan-to-Wave dispatch, write isolation, and safe read-only workflow fan-out.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Split these independent modules across parallel subagents with disjoint file ownership and verify all tests",
+    "Draft a wave-based plan for a multi-module feature, pause for my approval, then execute wave by wave",
+    "Run a budgeted read-only workflow fan-out to audit every module in parallel"
+  ],
+  "author": {
+    "name": "SUNRNEHUI",
+    "url": "https://github.com/SUNRNEHUI"
+  },
+  "homepage": "https://github.com/SUNRNEHUI/parallel-orchestration",
+  "repository": "https://github.com/SUNRNEHUI/parallel-orchestration",
+  "license": "MIT",
+  "keywords": [
+    "multi-agent",
+    "parallel",
+    "orchestration",
+    "subagents",
+    "workflows",
+    "planning"
+  ]
+}

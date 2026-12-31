@@ -1,0 +1,5 @@
+# Parallel Orchestration Routing
+
+- **Multi-Agent Parallel Orchestration (Progressive)**: Once goals, scope, and high-risk or billed decisions are aligned, if a task cleanly splits into **>=2 independent, context-heavy slices** or requires cross-phase wave execution, read the `parallel-orchestration` skill before acting to apply reuse routing, cognitive-tier model selection, native Plan-to-Wave dispatch, and write-isolation guardrails.
+- **Stay Lean on Small / Coupled Work**: Keep small edits, tightly coupled file changes, and strong sequential dependencies in the main thread (recommend **Orchestrator** mode for connected multi-file work), and use single-turn parallel tool calls for simple multi-file reads.
+- **Respect Native Escalation Boundaries**: Prefer specialized installed skills when present (such as broad web research or two-axis branch code review). For deep single-point bugs, peer-negotiating broad tasks, or multi-day campaigns, recommend `/plan`, `/boost`, `/swarm`, or `/teamwork` to the user rather than invoking `swarm` unprompted.
